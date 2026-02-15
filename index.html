@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokloni i bonusi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h1 { color: #d63384; }
+    .buttons { display: flex; flex-direction: column; gap: 8px; }
+    .gift-button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gift-button:hover { background: #e055a1; }
+    .gift-text {
+      font-size: 15px;
+      line-height: 1.6;
+      background: #fff0f6;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>✨ Dobro došli! Pripremila sam posebne poklone i bonuse za vas! 🎁  
+  Kliknite na dugme, otvorite svoj poklon i napravite screenshot. Neka vam sreća bude na strani! 🎉✨</h1>
+
+  <div class="buttons">
+    <button class="gift-button" onclick="openGift(1)">Poklon 1</button>
+    <button class="gift-button" onclick="openGift(2)">Poklon 2</button>
+    <button class="gift-button" onclick="openGift(3)">Poklon 3</button>
+    <button class="gift-button" onclick="openGift(4)">Poklon 4</button>
+    <button class="gift-button" onclick="openGift(5)">Poklon 5</button>
+  </div>
+
+  <div id="gift-text" class="gift-text"></div>
+</div>
+
+<script>
+const gifts = {
+  1: `⏳ Ako investirate sa mnom u naredna dva sata, na vašu konačnu zaradu biće dodano +300$.  
+Ovo je trenutni porast koji pojačava vaš rezultat bez dodatnih radnji.`,
+
+  2: `📈 Ako investirate najmanje tri puta sedmično, onda svake naredne tri sedmice dodajem vam +60% na konačnu zaradu nakon svake investicije.`,
+
+  3: `🌟 Ako nikada niste investirali sa mnom, danas važi maksimalni bonus za početnike.  
+Nakon prve investicije dobijate duplu zaradu: vašu dobit + moj poklon u istom iznosu.  
+Konačan rezultat — zarada ×2.`,
+
+  4: `🎁 Unosite svoj depozit — sistem ga automatski povećava za 50%.  
+Jedino pravilo: depozit ne smije biti ispod minimalnog iznosa ulaza.`,
+
+  5: `⚡️ Sistem aktivira režim ubrzanog starta — vaša prva zarada stiže brže nego inače.  
+Vrijeme čekanja se skraćuje i rezultat vidite mnogo ranije nego standardno.`
+};
+
+function openGift(num) {
+  document.getElementById("gift-text").innerText = gifts[num];
+}
+</script>
+
+</body>
+</html>
